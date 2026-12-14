@@ -9,6 +9,10 @@ import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.entity.projectile.ProjectileEntity
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
+import net.minecraft.network.PacketByteBuf
+import net.minecraft.particle.ParticleEffect
+import net.minecraft.particle.ParticleType
+import net.minecraft.particle.ParticleTypes
 import net.minecraft.registry.Registries
 import net.minecraft.registry.Registry
 import net.minecraft.server.network.ServerPlayerEntity
@@ -30,9 +34,20 @@ private class Projectile(
 ) : ProjectileEntity(entityType, world) {
     override fun initDataTracker() = Unit
 
+    override fun tick() {
+        world.addParticle(
+            ParticleTypes.FLAME,
+            x, y, z,
+            0.0, 0.0, 0.0,
+        )
+        super.tick()
+    }
+
     override fun onEntityHit(result: EntityHitResult) {
         val source = this.owner!!.damageSources.magic()
         result.entity.damage(source, DAMAGE)
+
+        super.onEntityHit(result)
     }
 }
 
