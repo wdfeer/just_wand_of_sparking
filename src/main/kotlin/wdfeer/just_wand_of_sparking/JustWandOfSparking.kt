@@ -16,7 +16,11 @@ import net.minecraft.server.world.ServerWorld
 import net.minecraft.util.Hand
 import net.minecraft.util.Identifier
 import net.minecraft.util.TypedActionResult
+import net.minecraft.util.hit.EntityHitResult
 import net.minecraft.world.World
+
+const val DAMAGE = 6f
+const val DURABILITY = 32
 
 private val projType = FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::Projectile).build()
 
@@ -26,10 +30,13 @@ private class Projectile(
 ) : ProjectileEntity(entityType, world) {
     override fun initDataTracker() = Unit
 
-    // TODO: damage and gravity and despawning and stuff
+    override fun onEntityHit(result: EntityHitResult) {
+        val source = this.owner!!.damageSources.magic()
+        result.entity.damage(source, DAMAGE)
+    }
 }
 
-private val wand = object : Item(FabricItemSettings().maxDamage(32)) {
+private val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
     override fun use(
         maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
     ): TypedActionResult<ItemStack> {
