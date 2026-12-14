@@ -11,15 +11,16 @@ import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
 import net.minecraft.registry.Registries
 import net.minecraft.registry.Registry
+import net.minecraft.server.network.ServerPlayerEntity
+import net.minecraft.server.world.ServerWorld
 import net.minecraft.util.Hand
 import net.minecraft.util.Identifier
 import net.minecraft.util.TypedActionResult
 import net.minecraft.world.World
 
-private val projType = FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::proj).build()
+private val projType = FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::Projectile).build()
 
-@Suppress("ClassName")
-private class proj(
+private class Projectile(
     entityType: EntityType<out ProjectileEntity>,
     world: World
 ) : ProjectileEntity(entityType, world) {
@@ -28,10 +29,16 @@ private class proj(
 
 private val wand = object : Item(FabricItemSettings().maxDamage(32)) {
     override fun use(
-        world: World?, user: PlayerEntity?, hand: Hand?
-    ): TypedActionResult<ItemStack?>? {
-        // TODO: implement shooting
-        return super.use(world, user, hand)
+        maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
+    ): TypedActionResult<ItemStack> {
+        val world = maybeWorld as? ServerWorld ?: return super.use(maybeWorld, maybeUser, hand)
+        val player =
+            maybeUser as? ServerPlayerEntity ?: return super.use(maybeWorld, maybeUser, hand)
+        val proj = projType.create(world) ?: return super.use(maybeWorld, maybeUser, hand)
+        proj.owner = player
+        proj.setPosition(player.eyePos)
+        proj.velocity = player.getRotationVec(1f)
+        return TypedActionResult.success(player.getStackInHand(hand))
     }
 }
 
