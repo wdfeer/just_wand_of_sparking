@@ -23,9 +23,10 @@ import net.minecraft.world.World
 const val DAMAGE = 6f
 const val DURABILITY = 32
 
-private val projType = FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::Projectile).build()
+val projType: EntityType<Projectile> =
+    FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::Projectile).build()
 
-private class Projectile(
+class Projectile(
     entityType: EntityType<out ProjectileEntity>,
     world: World
 ) : ProjectileEntity(entityType, world) {
