@@ -43,6 +43,7 @@ private class Projectile(
     override fun onEntityHit(result: EntityHitResult) {
         val source = this.owner!!.damageSources.magic()
         result.entity.damage(source, DAMAGE)
+        result.entity.setOnFireFor(5)
 
         super.onEntityHit(result)
     }
