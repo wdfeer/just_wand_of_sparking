@@ -25,6 +25,8 @@ private class Projectile(
     world: World
 ) : ProjectileEntity(entityType, world) {
     override fun initDataTracker() = Unit
+
+    // TODO: damage and gravity and despawning and stuff
 }
 
 private val wand = object : Item(FabricItemSettings().maxDamage(32)) {
@@ -46,6 +48,7 @@ object JustWandOfSparking : ModInitializer {
     const val MOD_ID: String = "just_wand_of_sparking"
 
     override fun onInitialize() {
+        Registry.register(Registries.ENTITY_TYPE, id("wand_of_sparking_projectile"), projType)
         Registry.register(Registries.ITEM, id("wand_of_sparking"), wand)
     }
 
