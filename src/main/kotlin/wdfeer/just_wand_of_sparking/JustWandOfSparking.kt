@@ -21,6 +21,7 @@ import net.minecraft.util.hit.EntityHitResult
 import net.minecraft.world.World
 
 const val DAMAGE = 6f
+const val VELOCITY = 4f
 const val DURABILITY = 32
 
 val projType: EntityType<Projectile> =
@@ -56,6 +57,8 @@ class Projectile(
 }
 
 val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
+    override fun getMaxUseTime(stack: ItemStack?): Int = 9
+
     override fun use(
         maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
     ): TypedActionResult<ItemStack> {
@@ -65,7 +68,8 @@ val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
         val proj = projType.create(world) ?: return super.use(maybeWorld, maybeUser, hand)
         proj.owner = player
         proj.setPosition(player.eyePos)
-        proj.velocity = player.getRotationVec(1f)
+        proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble())
+        world.spawnEntity(proj)
         return TypedActionResult.success(player.getStackInHand(hand))
     }
 }
