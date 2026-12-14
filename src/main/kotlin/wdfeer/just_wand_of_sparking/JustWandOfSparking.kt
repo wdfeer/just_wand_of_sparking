@@ -48,7 +48,7 @@ private class Projectile(
     }
 }
 
-private val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
+val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
     override fun use(
         maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
     ): TypedActionResult<ItemStack> {
