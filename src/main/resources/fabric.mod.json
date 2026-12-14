@@ -20,6 +20,12 @@
         "adapter": "kotlin"
       }
     ],
+    "client": [
+      {
+        "value": "wdfeer.just_wand_of_sparking.client.JustWandOfSparkingClient",
+        "adapter": "kotlin"
+      }
+    ],
     "fabric-datagen": [
       {
         "value": "wdfeer.just_wand_of_sparking.client.JustWandOfSparkingDataGenerator",
