@@ -46,6 +46,11 @@ private class Projectile(
 
         super.onEntityHit(result)
     }
+
+    override fun checkDespawn() {
+        if (!world.isClient && (age > 200 || isTouchingWater || isOnGround))
+            kill()
+    }
 }
 
 val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
