@@ -1,51 +1,43 @@
 {
-	"schemaVersion": 1,
-	"id": "just_wand_of_sparking",
-	"version": "${version}",
-	"name": "Just Wand of Sparking",
-	"description": "This is an example description! Tell everyone what your mod is about!",
-	"authors": [
-		"wdfeer"
-	],
-	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/wdfeer/just_wand_of_sparking"
-	},
-	"license": "GPL-3.0",
-	"icon": "assets/just_wand_of_sparking/icon.png",
-	"environment": "*",
-	"entrypoints": {
-		"main": [
-			{
-				"value": "wdfeer.just_wand_of_sparking.JustWandOfSparking",
-				"adapter": "kotlin"
-			}
-		],
-		"client": [
-			{
-				"value": "wdfeer.just_wand_of_sparking.client.JustWandOfSparkingClient",
-				"adapter": "kotlin"
-			}
-		],
-		"fabric-datagen": [
-			{
-				"value": "wdfeer.just_wand_of_sparking.client.JustWandOfSparkingDataGenerator",
-				"adapter": "kotlin"
-			}
-		]
-	},
-	"mixins": [
-		"just_wand_of_sparking.mixins.json",
-		{
-			"config": "just_wand_of_sparking.client.mixins.json",
-			"environment": "client"
-		}
-	],
-	"depends": {
-		"fabricloader": ">=0.20.1",
-		"minecraft": "~1.20.1",
-		"java": ">=17",
-		"fabric-api": "*",
-		"fabric-language-kotlin": "*"
-	}
+  "schemaVersion": 1,
+  "id": "just_wand_of_sparking",
+  "version": "${version}",
+  "name": "Just Wand of Sparking",
+  "description": "Adds the Wand of Sparking from Terraria as chest loot.",
+  "authors": [
+    "wdfeer"
+  ],
+  "contact": {
+    "sources": "https://github.com/wdfeer/just_wand_of_sparking"
+  },
+  "license": "GPL-3.0",
+  "icon": "assets/just_wand_of_sparking/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      {
+        "value": "wdfeer.just_wand_of_sparking.JustWandOfSparking",
+        "adapter": "kotlin"
+      }
+    ],
+    "client": [
+      {
+        "value": "wdfeer.just_wand_of_sparking.client.JustWandOfSparkingClient",
+        "adapter": "kotlin"
+      }
+    ],
+    "fabric-datagen": [
+      {
+        "value": "wdfeer.just_wand_of_sparking.client.JustWandOfSparkingDataGenerator",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*",
+    "fabric-language-kotlin": "*"
+  }
 }
