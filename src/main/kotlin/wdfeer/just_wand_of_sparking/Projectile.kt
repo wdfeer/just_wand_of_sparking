@@ -5,6 +5,7 @@ import net.minecraft.entity.EntityType
 import net.minecraft.entity.SpawnGroup
 import net.minecraft.entity.projectile.thrown.ThrownEntity
 import net.minecraft.particle.ParticleTypes
+import net.minecraft.util.hit.BlockHitResult
 import net.minecraft.util.hit.EntityHitResult
 import net.minecraft.world.World
 
@@ -27,6 +28,11 @@ class Projectile(
         super.tick()
     }
 
+    override fun onBlockHit(blockHitResult: BlockHitResult?) {
+        super.onBlockHit(blockHitResult)
+        kill()
+    }
+
     override fun onEntityHit(result: EntityHitResult) {
         val source = this.owner!!.damageSources.magic()
         result.entity.setOnFireFor(5)
@@ -36,6 +42,6 @@ class Projectile(
     }
 
     override fun checkDespawn() {
-        if (!world.isClient && (age > 200 || isTouchingWater || groundCollision)) kill()
+        if (!world.isClient && (age > 200 || isTouchingWater)) kill()
     }
 }
