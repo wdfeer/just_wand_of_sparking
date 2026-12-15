@@ -31,8 +31,7 @@ val projType: EntityType<Projectile> =
     FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::Projectile).build()
 
 class Projectile(
-    entityType: EntityType<out ThrownEntity>,
-    world: World
+    entityType: EntityType<out ThrownEntity>, world: World
 ) : ThrownEntity(entityType, world) {
     override fun initDataTracker() = Unit
 
@@ -56,8 +55,7 @@ class Projectile(
     }
 
     override fun checkDespawn() {
-        if (!world.isClient && (age > 200 || isTouchingWater || isOnGround))
-            kill()
+        if (!world.isClient && (age > 200 || isTouchingWater || isOnGround)) kill()
     }
 }
 
@@ -84,7 +82,14 @@ val wand = object : ToolItem(object : ToolMaterial {
             maybeUser as? ServerPlayerEntity ?: return super.use(maybeWorld, maybeUser, hand)
         val proj = projType.create(world) ?: return super.use(maybeWorld, maybeUser, hand)
         proj.owner = player
-        proj.setPosition(player.eyePos)
+        val pos = player.eyePos.add(
+            if (hand == Hand.MAIN_HAND) {
+                player.getRotationVec(1f).rotateY(-90f).multiply(0.2)
+            } else {
+                player.getRotationVec(1f).rotateY(90f).multiply(0.2)
+            }
+        )
+        proj.setPosition(pos)
         proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble())
         world.spawnEntity(proj)
         return TypedActionResult.success(player.getStackInHand(hand))
