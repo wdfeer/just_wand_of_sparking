@@ -1,0 +1,53 @@
+package wdfeer.just_wand_of_sparking
+
+import net.fabricmc.fabric.api.item.v1.FabricItemSettings
+import net.minecraft.entity.player.PlayerEntity
+import net.minecraft.item.ItemStack
+import net.minecraft.item.Items
+import net.minecraft.item.ToolItem
+import net.minecraft.item.ToolMaterial
+import net.minecraft.recipe.Ingredient
+import net.minecraft.server.network.ServerPlayerEntity
+import net.minecraft.server.world.ServerWorld
+import net.minecraft.util.Hand
+import net.minecraft.util.TypedActionResult
+import net.minecraft.world.World
+
+object Wand : ToolItem(object : ToolMaterial {
+    override fun getDurability(): Int = DURABILITY
+
+    override fun getMiningSpeedMultiplier(): Float = 0f
+
+    override fun getAttackDamage(): Float = 0f
+
+    override fun getMiningLevel(): Int = 0
+
+    override fun getEnchantability(): Int = 20
+
+    override fun getRepairIngredient(): Ingredient = Ingredient.ofItems(Items.STICK)
+}, FabricItemSettings()) {
+    override fun getMaxUseTime(stack: ItemStack?): Int = 9
+
+    override fun use(
+        maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
+    ): TypedActionResult<ItemStack> {
+        val world = maybeWorld as? ServerWorld ?: return super.use(maybeWorld, maybeUser, hand)
+        val player =
+            maybeUser as? ServerPlayerEntity ?: return super.use(maybeWorld, maybeUser, hand)
+
+        val proj = projType.create(world) ?: return super.use(maybeWorld, maybeUser, hand)
+        proj.owner = player
+        val pos = player.eyePos.add(
+            if (hand == Hand.MAIN_HAND) {
+                player.getRotationVec(1f).rotateY(-90f).multiply(0.2)
+            } else {
+                player.getRotationVec(1f).rotateY(90f).multiply(0.2)
+            }
+        )
+        proj.setPosition(pos)
+        proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble())
+        world.spawnEntity(proj)
+
+        return TypedActionResult.success(player.getStackInHand(hand))
+    }
+}

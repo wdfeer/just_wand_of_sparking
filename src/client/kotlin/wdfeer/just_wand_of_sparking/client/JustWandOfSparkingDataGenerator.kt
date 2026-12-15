@@ -7,7 +7,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider
 import net.minecraft.data.client.BlockStateModelGenerator
 import net.minecraft.data.client.ItemModelGenerator
 import net.minecraft.data.client.Models
-import wdfeer.just_wand_of_sparking.wand
+import wdfeer.just_wand_of_sparking.Wand
 
 object JustWandOfSparkingDataGenerator : SimpleDatagen() {
     override fun FabricDataGenerator.Pack.addStuff() {
@@ -17,7 +17,7 @@ object JustWandOfSparkingDataGenerator : SimpleDatagen() {
                     Unit
 
                 override fun generateItemModels(gen: ItemModelGenerator) {
-                    gen.register(wand, Models.HANDHELD_ROD)
+                    gen.register(Wand, Models.HANDHELD_ROD)
                 }
             }
         }
@@ -25,7 +25,7 @@ object JustWandOfSparkingDataGenerator : SimpleDatagen() {
         addProvider {
             object : FabricLanguageProvider(it as FabricDataOutput, "en_us") {
                 override fun generateTranslations(gen: TranslationBuilder) {
-                    gen.add(wand, "Wand of Sparking")
+                    gen.add(Wand, "Wand of Sparking")
                 }
             }
         }
