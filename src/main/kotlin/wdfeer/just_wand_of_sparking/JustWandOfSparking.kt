@@ -25,7 +25,7 @@ import net.minecraft.util.hit.EntityHitResult
 import net.minecraft.world.World
 
 const val DAMAGE = 6f
-const val VELOCITY = 4f
+const val VELOCITY = 8f
 const val DURABILITY = 32
 
 val projType: EntityType<Projectile> =
@@ -43,6 +43,10 @@ class Projectile(
             x, y, z,
             0.0, 0.0, 0.0,
         )
+
+        setPosition(pos.add(velocity.multiply(1 / 20.0)))
+        addVelocity(0.0, -9.81 / 20, 0.0)
+
         super.tick()
     }
 
