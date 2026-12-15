@@ -3,6 +3,7 @@ package wdfeer.just_wand_of_sparking
 import net.fabricmc.fabric.api.`object`.builder.v1.entity.FabricEntityTypeBuilder
 import net.minecraft.entity.EntityType
 import net.minecraft.entity.SpawnGroup
+import net.minecraft.entity.damage.DamageTypes
 import net.minecraft.entity.projectile.thrown.ThrownEntity
 import net.minecraft.particle.ParticleTypes
 import net.minecraft.util.hit.BlockHitResult
@@ -34,7 +35,7 @@ class Projectile(
     }
 
     override fun onEntityHit(result: EntityHitResult) {
-        val source = this.owner!!.damageSources.magic()
+        val source = owner!!.damageSources.create(DamageTypes.MAGIC, owner)
         result.entity.setOnFireFor(5)
         result.entity.damage(source, DAMAGE)
 
