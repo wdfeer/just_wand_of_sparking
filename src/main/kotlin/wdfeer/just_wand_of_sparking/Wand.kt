@@ -50,7 +50,7 @@ object Wand : ToolItem(object : ToolMaterial {
             }
         )
         proj.setPosition(pos)
-        proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble())
+        proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble()).addRandom(player.random, 0.1f)
         world.spawnEntity(proj)
 
         world.playSound(
