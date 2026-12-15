@@ -17,15 +17,15 @@ Can be obtained from vanilla chest loot and certain miscellaneous rewards. Exact
 # Mod Requirements
 
 The mod is originally made for the Fabric Loader, but may also be ran on Minecraft Forge given appropriate compatibility
-tools. Requirements per mod loader:
+tools. Mod requirements according to mod loader:
 
 **Fabric Loader**:
 
-- Fabric API
-- Fabric Language Kotlin
+- [Fabric API](https://modrinth.com/mod/P7dR8mSH)
+- [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL)
 
 **Forge**:
 
-- Sinytra Connector
-- Forgified Fabric API
-- Fabric Language Kotlin
+- [Sinytra Connector](https://modrinth.com/mod/u58R1TMW)
+- [Forgified Fabric API](https://modrinth.com/mod/Aqlf1Shp)
+- [Fabric Language Kotlin](https://modrinth.com/mod/Ha28R6CL)
