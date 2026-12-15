@@ -17,7 +17,7 @@ Can be obtained from vanilla chest loot and certain miscellaneous rewards. Exact
 
 # Mod Requirements
 
-The mod is originally made for the Fabric Loader, but may also be ran on Minecraft Forge given appropriate compatibility
+The mod is originally made for the Fabric Loader, but may also be run on Minecraft Forge given appropriate compatibility
 tools. Mod requirements according to mod loader:
 
 **Fabric Loader**:
