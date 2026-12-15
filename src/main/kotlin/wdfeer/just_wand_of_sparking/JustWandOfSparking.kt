@@ -9,7 +9,11 @@ import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.entity.projectile.ProjectileEntity
 import net.minecraft.item.Item
 import net.minecraft.item.ItemStack
+import net.minecraft.item.Items
+import net.minecraft.item.ToolItem
+import net.minecraft.item.ToolMaterial
 import net.minecraft.particle.ParticleTypes
+import net.minecraft.recipe.Ingredient
 import net.minecraft.registry.Registries
 import net.minecraft.registry.Registry
 import net.minecraft.server.network.ServerPlayerEntity
@@ -56,7 +60,19 @@ class Projectile(
     }
 }
 
-val wand = object : Item(FabricItemSettings().maxDamage(DURABILITY)) {
+val wand = object : ToolItem(object : ToolMaterial {
+    override fun getDurability(): Int = DURABILITY
+
+    override fun getMiningSpeedMultiplier(): Float = 0f
+
+    override fun getAttackDamage(): Float = 0f
+
+    override fun getMiningLevel(): Int = 0
+
+    override fun getEnchantability(): Int = 20
+
+    override fun getRepairIngredient(): Ingredient = Ingredient.ofItems(Items.STICK)
+}, FabricItemSettings()) {
     override fun getMaxUseTime(stack: ItemStack?): Int = 9
 
     override fun use(
