@@ -6,6 +6,7 @@ import net.minecraft.registry.Registry
 import net.minecraft.util.Identifier
 
 const val DAMAGE = 6f
+const val COOLDOWN = 9
 const val VELOCITY = 1f
 const val DURABILITY = 32
 

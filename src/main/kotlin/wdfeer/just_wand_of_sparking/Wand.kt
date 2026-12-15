@@ -28,8 +28,6 @@ object Wand : ToolItem(object : ToolMaterial {
 
     override fun getRepairIngredient(): Ingredient = Ingredient.ofItems(Items.STICK)
 }, FabricItemSettings()) {
-    override fun getMaxUseTime(stack: ItemStack?): Int = 9
-
     private val soundId = JustWandOfSparking.id("wand_sound")
     private val sound = SoundEvent.of(soundId)
 
@@ -61,6 +59,8 @@ object Wand : ToolItem(object : ToolMaterial {
             1f,
             1f
         )
+
+        player.itemCooldownManager.set(this, COOLDOWN)
 
         return TypedActionResult.success(player.getStackInHand(hand))
     }
