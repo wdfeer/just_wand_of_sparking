@@ -8,6 +8,7 @@ This mod adds the Wand of Sparking from Terraria as a usable tool. Some details:
 
 Can be obtained from vanilla chest loot and certain miscellaneous rewards. Exact sources and probabilities:
 
+- Monster Spawner: 16%
 - Mineshaft Chest: 12%
 - Village Temple Chest: 16%
 - Desert Pyramid Chest: 4%

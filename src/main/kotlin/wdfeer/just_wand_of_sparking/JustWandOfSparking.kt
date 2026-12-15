@@ -11,6 +11,7 @@ const val COOLDOWN = 9
 const val VELOCITY = 1f
 const val DURABILITY = 32
 val SPAWNS_CHANCES = mapOf(
+    LootTables.SIMPLE_DUNGEON_CHEST to 0.16f,
     LootTables.ABANDONED_MINESHAFT_CHEST to 0.12f,
     LootTables.VILLAGE_TEMPLE_CHEST to 0.16f,
     LootTables.HERO_OF_THE_VILLAGE_CLERIC_GIFT_GAMEPLAY to 0.01f,
