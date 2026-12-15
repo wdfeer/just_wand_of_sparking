@@ -6,7 +6,7 @@ import net.minecraft.registry.Registry
 import net.minecraft.util.Identifier
 
 const val DAMAGE = 6f
-const val VELOCITY = 12f / 20f
+const val VELOCITY = 1f
 const val DURABILITY = 32
 
 object JustWandOfSparking : ModInitializer {
