@@ -4,7 +4,7 @@ This mod adds the **Wand of Sparking from Terraria** as a usable tool. Some deta
 
 - Right-Click to fire a fiery projectile with a mildly impractical arc, with a cooldown of 0.45 seconds.
 - Deals 6 damage on hit and sets the victim(s) on fire for 5 seconds.
-- Has a low durability of only 32 uses, but may be enchanted with Unbreaking and Mending.
+- Has a low durability of only 32 uses, but may be enchanted with Unbreaking and Mending, or repaired with Sticks.
 - The projectile can penetrate any number of entities, but disperses upon contact with a block or water.
 
 Can be obtained from vanilla chest loot and certain miscellaneous rewards. Exact sources and probabilities:
