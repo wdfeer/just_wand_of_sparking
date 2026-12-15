@@ -16,6 +16,16 @@ Can be obtained from vanilla chest loot and certain miscellaneous rewards. Exact
 
 # Mod Requirements
 
-- Fabric Loader
+The mod is originally made for the Fabric Loader, but may also be ran on Minecraft Forge given appropriate compatibility
+tools. Requirements per mod loader:
+
+**Fabric Loader**:
+
 - Fabric API
+- Fabric Language Kotlin
+
+**Forge**:
+
+- Sinytra Connector
+- Forgified Fabric API
 - Fabric Language Kotlin
