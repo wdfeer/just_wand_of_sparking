@@ -12,6 +12,7 @@ import net.minecraft.server.network.ServerPlayerEntity
 import net.minecraft.server.world.ServerWorld
 import net.minecraft.sound.SoundCategory
 import net.minecraft.sound.SoundEvent
+import net.minecraft.stat.Stats
 import net.minecraft.util.Hand
 import net.minecraft.util.TypedActionResult
 import net.minecraft.world.World
@@ -70,6 +71,8 @@ object Wand : ToolItem(object : ToolMaterial {
             1,
             player
         ) { it.sendEquipmentBreakStatus(if (hand == Hand.MAIN_HAND) EquipmentSlot.MAINHAND else EquipmentSlot.OFFHAND) }
+
+        player.incrementStat(Stats.USED.getOrCreateStat(this))
 
         return TypedActionResult.success(stack)
     }
