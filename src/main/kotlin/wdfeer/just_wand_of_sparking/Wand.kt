@@ -1,6 +1,7 @@
 package wdfeer.just_wand_of_sparking
 
 import net.fabricmc.fabric.api.item.v1.FabricItemSettings
+import net.minecraft.entity.EquipmentSlot
 import net.minecraft.entity.player.PlayerEntity
 import net.minecraft.item.ItemStack
 import net.minecraft.item.Items
@@ -48,7 +49,8 @@ object Wand : ToolItem(object : ToolMaterial {
             }
         )
         proj.setPosition(pos)
-        proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble()).addRandom(player.random, 0.1f)
+        proj.velocity =
+            player.getRotationVec(1f).multiply(VELOCITY.toDouble()).addRandom(player.random, 0.1f)
         world.spawnEntity(proj)
 
         world.playSound(
@@ -62,6 +64,13 @@ object Wand : ToolItem(object : ToolMaterial {
 
         player.itemCooldownManager.set(this, COOLDOWN)
 
-        return TypedActionResult.success(player.getStackInHand(hand))
+        val stack = player.getStackInHand(hand)
+
+        stack.damage(
+            1,
+            player
+        ) { it.sendEquipmentBreakStatus(if (hand == Hand.MAIN_HAND) EquipmentSlot.MAINHAND else EquipmentSlot.OFFHAND) }
+
+        return TypedActionResult.success(stack)
     }
 }
