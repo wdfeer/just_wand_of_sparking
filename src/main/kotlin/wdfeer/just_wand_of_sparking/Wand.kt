@@ -33,8 +33,8 @@ object Wand : ToolItem(object : ToolMaterial {
     override fun getRepairIngredient(): Ingredient = Ingredient.ofItems(Items.STICK)
 }, FabricItemSettings()) {
 
-    private val soundId = JustWandOfSparking.id("wand_sound")
-    private val sound = Registry.register(Registries.SOUND_EVENT, soundId, SoundEvent.of(soundId))
+    val soundId = JustWandOfSparking.id("wand_sound")
+    val sound = Registry.register(Registries.SOUND_EVENT, soundId, SoundEvent.of(soundId))
 
     override fun use(
         maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
