@@ -1,6 +1,6 @@
 {
   "wand_sound": {
-    "subtitle": "sound.just_wand_of_sparking.wand_sound",
+    "subtitle": "just_wand_of_sparking.wand_sound",
     "sounds": [
       "just_wand_of_sparking:wand_sound"
     ]
