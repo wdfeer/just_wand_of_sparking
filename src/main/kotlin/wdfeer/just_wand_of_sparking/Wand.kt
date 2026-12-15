@@ -8,6 +8,8 @@ import net.minecraft.item.Items
 import net.minecraft.item.ToolItem
 import net.minecraft.item.ToolMaterial
 import net.minecraft.recipe.Ingredient
+import net.minecraft.registry.Registries
+import net.minecraft.registry.Registry
 import net.minecraft.server.network.ServerPlayerEntity
 import net.minecraft.server.world.ServerWorld
 import net.minecraft.sound.SoundCategory
@@ -30,8 +32,9 @@ object Wand : ToolItem(object : ToolMaterial {
 
     override fun getRepairIngredient(): Ingredient = Ingredient.ofItems(Items.STICK)
 }, FabricItemSettings()) {
+
     private val soundId = JustWandOfSparking.id("wand_sound")
-    private val sound = SoundEvent.of(soundId)
+    private val sound = Registry.register(Registries.SOUND_EVENT, soundId, SoundEvent.of(soundId))
 
     override fun use(
         maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
