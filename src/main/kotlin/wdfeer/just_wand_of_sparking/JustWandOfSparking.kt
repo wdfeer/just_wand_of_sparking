@@ -24,7 +24,7 @@ import net.minecraft.util.hit.EntityHitResult
 import net.minecraft.world.World
 
 const val DAMAGE = 6f
-const val VELOCITY = 8f / 20f
+const val VELOCITY = 12f / 20f
 const val DURABILITY = 32
 
 val projType: EntityType<Projectile> =
