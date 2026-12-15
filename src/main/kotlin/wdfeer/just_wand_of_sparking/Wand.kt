@@ -9,6 +9,8 @@ import net.minecraft.item.ToolMaterial
 import net.minecraft.recipe.Ingredient
 import net.minecraft.server.network.ServerPlayerEntity
 import net.minecraft.server.world.ServerWorld
+import net.minecraft.sound.SoundCategory
+import net.minecraft.sound.SoundEvent
 import net.minecraft.util.Hand
 import net.minecraft.util.TypedActionResult
 import net.minecraft.world.World
@@ -27,6 +29,9 @@ object Wand : ToolItem(object : ToolMaterial {
     override fun getRepairIngredient(): Ingredient = Ingredient.ofItems(Items.STICK)
 }, FabricItemSettings()) {
     override fun getMaxUseTime(stack: ItemStack?): Int = 9
+
+    private val soundId = JustWandOfSparking.id("wand_sound")
+    private val sound = SoundEvent.of(soundId)
 
     override fun use(
         maybeWorld: World?, maybeUser: PlayerEntity?, hand: Hand
@@ -47,6 +52,15 @@ object Wand : ToolItem(object : ToolMaterial {
         proj.setPosition(pos)
         proj.velocity = player.getRotationVec(1f).multiply(VELOCITY.toDouble())
         world.spawnEntity(proj)
+
+        world.playSound(
+            null,
+            player.blockPos,
+            sound,
+            SoundCategory.PLAYERS,
+            1f,
+            1f
+        )
 
         return TypedActionResult.success(player.getStackInHand(hand))
     }
