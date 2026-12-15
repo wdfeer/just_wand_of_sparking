@@ -6,8 +6,7 @@ import net.fabricmc.fabric.api.`object`.builder.v1.entity.FabricEntityTypeBuilde
 import net.minecraft.entity.EntityType
 import net.minecraft.entity.SpawnGroup
 import net.minecraft.entity.player.PlayerEntity
-import net.minecraft.entity.projectile.ProjectileEntity
-import net.minecraft.item.Item
+import net.minecraft.entity.projectile.thrown.ThrownEntity
 import net.minecraft.item.ItemStack
 import net.minecraft.item.Items
 import net.minecraft.item.ToolItem
@@ -25,27 +24,25 @@ import net.minecraft.util.hit.EntityHitResult
 import net.minecraft.world.World
 
 const val DAMAGE = 6f
-const val VELOCITY = 8f
+const val VELOCITY = 8f / 20f
 const val DURABILITY = 32
 
 val projType: EntityType<Projectile> =
     FabricEntityTypeBuilder.create(SpawnGroup.MISC, ::Projectile).build()
 
 class Projectile(
-    entityType: EntityType<out ProjectileEntity>,
+    entityType: EntityType<out ThrownEntity>,
     world: World
-) : ProjectileEntity(entityType, world) {
+) : ThrownEntity(entityType, world) {
     override fun initDataTracker() = Unit
 
     override fun tick() {
         world.addParticle(
             ParticleTypes.FLAME,
+            true,
             x, y, z,
             0.0, 0.0, 0.0,
         )
-
-        setPosition(pos.add(velocity.multiply(1 / 20.0)))
-        addVelocity(0.0, -9.81 / 20, 0.0)
 
         super.tick()
     }
